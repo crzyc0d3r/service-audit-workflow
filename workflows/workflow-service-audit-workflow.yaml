@@ -1,0 +1,70 @@
+id: e22b4655-7739-4e38-8326-ac0e24db5868
+name: service-audit-workflow
+version: 1
+description: Collect five local fleet snapshots and query their saved history.
+jobs:
+  - name: audits
+    steps:
+      - name: round-1
+        task:
+          type: behavior
+          behaviorType: command/shell
+          behaviorName: fleet-round-1
+          methodName: execute
+          inputs:
+            run: python -B audit.py audit 1
+      - name: round-2
+        dependsOn:
+          - step: round-1
+            condition: { type: succeeded }
+        task:
+          type: behavior
+          behaviorType: command/shell
+          behaviorName: fleet-round-2
+          methodName: execute
+          inputs:
+            run: python -B audit.py audit 2
+      - name: round-3
+        dependsOn:
+          - step: round-2
+            condition: { type: succeeded }
+        task:
+          type: behavior
+          behaviorType: command/shell
+          behaviorName: fleet-round-3
+          methodName: execute
+          inputs:
+            run: python -B audit.py audit 3
+      - name: round-4
+        dependsOn:
+          - step: round-3
+            condition: { type: succeeded }
+        task:
+          type: behavior
+          behaviorType: command/shell
+          behaviorName: fleet-round-4
+          methodName: execute
+          inputs:
+            run: python -B audit.py audit 4
+      - name: round-5
+        dependsOn:
+          - step: round-4
+            condition: { type: succeeded }
+        task:
+          type: behavior
+          behaviorType: command/shell
+          behaviorName: fleet-round-5
+          methodName: execute
+          inputs:
+            run: python -B audit.py audit 5
+      - name: query-history
+        dependsOn:
+          - step: round-5
+            condition: { type: succeeded }
+        task:
+          type: behavior
+          behaviorType: command/shell
+          behaviorName: fleet-query-history
+          methodName: execute
+          inputs:
+            run: python -B audit.py history

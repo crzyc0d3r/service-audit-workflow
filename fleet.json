@@ -1,0 +1,11 @@
+{
+  "services": ["gateway", "auth", "checkout", "catalog", "inventory", "search", "orders", "shipping", "webhooks", "notifications", "recommendations", "payments"],
+  "default": {"checks": [200, 200], "version": "1.4.0"},
+  "rounds": [
+    {},
+    {"payments": {"checks": [503, 503]}},
+    {"payments": {"checks": [503, 503]}, "checkout": {"version": "1.3.2"}},
+    {"checkout": {"version": "1.3.2"}, "webhooks": {"checks": [503, 200]}},
+    {"checkout": {"version": "1.3.2"}, "webhooks": {"checks": [200, 503]}}
+  ]
+}
