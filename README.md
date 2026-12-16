@@ -21,17 +21,7 @@ Run `python -B audit.py audit 1` through `python -B audit.py audit 5` to advance
 
 ## Data flow
 
-```mermaid
-flowchart LR
-  F[Scenario JSON] --> L[Loopback health endpoints]
-  L --> P[Two authenticated samples per service]
-  P --> D[(Versioned SQLite snapshots)]
-  D --> H[Rule-based history]
-  H --> R[HTML fleet report]
-  D --> M[Optional local model comparison]
-  W[Optional Swamp workflow] --> P
-  W --> H
-```
+![A service audit collects two authenticated samples per endpoint and builds a fleet report from versioned snapshots.](docs/architecture.svg)
 
 Two 2xx samples mean healthy, two non-2xx samples mean down, and mixed samples mean flapping. Recovery requires the next observed round to be healthy. A rollback is a decrease in the numeric major.minor.patch version compared with the preceding round. Each round uses a fresh in-memory bearer key. The collector selects the status and version and discards the separate, synthetic private diagnostic header. The database contains only round numbers, service names, status pairs and versions.
 
