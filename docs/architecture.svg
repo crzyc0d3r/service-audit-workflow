@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="652" viewBox="0 0 960 652" role="img" aria-labelledby="title description">
+  <title id="title">A service audit collects two authenticated samples per endpoint and builds a fleet report from versioned snapshots.</title>
+  <desc id="description">Start the local services defined in the scenario and take two authenticated samples from each, directly or through Swamp. Save versioned snapshots in SQLite. Compare changes across rounds and optionally compare local model judgments with observations. Publish the findings in the local HTML report.</desc>
+  <defs>
+    <style>
+      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
+      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
+      .neutral {color:var(--line)} .ink {color:var(--end)}
+      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
+      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .return {stroke-dasharray:7 7}
+      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
+      .well {fill:currentColor;fill-opacity:.1}
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
+      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
+      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
+      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
+      @media (prefers-color-scheme:dark) {
+        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
+        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
+      }
+    </style>
+    <g id="doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+    <g id="db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+  </defs>
+  <rect class="page outline" x="1" y="1" width="958" height="650" rx="24"/>
+  <g class="neutral"><path d="M480 115V149" class="line"/><path d="M474 145h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 247V281" class="line"/><path d="M474 277h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M480 359V368q0 10 -10 10H278q-10 0 -10 10V393" class="line"/><path d="M262 389h12l-6 10Z" fill="currentColor"/></g>
+  <g class="violet"><path d="M480 359V368q0 10 10 10H682q10 0 10 10V393" class="line"/><path d="M686 389h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M268 515V524q0 10 10 10H470q10 0 10 10V549" class="line"/><path d="M474 545h12l-6 10Z" fill="currentColor"/></g>
+  <g class="ink"><rect class="box" x="95" y="26" width="770" height="88" rx="34"/><circle class="well" cx="141" cy="70" r="27"/><use xlink:href="#doc" transform="translate(124 53) scale(0.71)"/><text x="511" y="66" class="main" font-size="25" >Load a service scenario</text><text x="511" y="92" class="body" font-size="19" >Start the loopback health endpoints from the JSON fixture.</text></g>
+  <g class="green"><rect class="box" x="95" y="158" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="202" r="27"/><use xlink:href="#wave" transform="translate(124 185) scale(0.71)"/><text x="511" y="198" class="title" font-size="23" >Collect two authenticated samples per service</text><text x="511" y="224" class="body" font-size="19" >Run directly or coordinate the probes with the optional Swamp workflow.</text></g>
+  <g class="violet"><rect class="box" x="128" y="290" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="324" r="27"/><use xlink:href="#db" transform="translate(157 307) scale(0.71)"/><text x="511" y="332" class="title" font-size="23" >Save versioned snapshots in SQLite</text></g>
+  <g class="green"><rect class="box" x="72" y="402" width="392" height="112" rx="16"/><circle class="well" cx="118" cy="458" r="27"/><use xlink:href="#list" transform="translate(101 441) scale(0.71)"/><text x="299" y="442" class="title" font-size="23" >Rule-based history</text><text x="299" y="468" class="body" font-size="19" >Compare recorded states</text><text x="299" y="492" class="body" font-size="19" >across audit rounds.</text></g>
+  <g class="violet"><rect class="box" x="496" y="402" width="392" height="112" rx="16"/><circle class="well" cx="542" cy="458" r="27"/><use xlink:href="#chip" transform="translate(525 441) scale(0.71)"/><text x="723" y="442" class="title" font-size="23" >Optional local model</text><text x="723" y="468" class="body" font-size="19" >Compare model verdicts</text><text x="723" y="492" class="body" font-size="19" >with the recorded observations.</text></g>
+  <g class="ink"><rect class="box" x="162" y="558" width="636" height="68" rx="34"/><circle class="well" cx="208" cy="592" r="27"/><use xlink:href="#bars" transform="translate(191 575) scale(0.71)"/><text x="511" y="600" class="main" font-size="25" >Build the HTML fleet report</text></g>
+</svg>
